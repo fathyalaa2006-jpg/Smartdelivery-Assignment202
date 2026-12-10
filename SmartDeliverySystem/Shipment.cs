@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SmartDeliverySystem
 {
-    internal struct  Shipment
+    public class Shipment
     {
         private string trackingCode;
         private string description;
@@ -71,7 +71,7 @@ namespace SmartDeliverySystem
             }
         }
 
-        public decimal EstimatedCost
+        public virtual decimal EstimatedCost
         {
             get
             {
@@ -81,7 +81,7 @@ namespace SmartDeliverySystem
 
         public Shipment(string trackingCode)
         {
-            this = default;
+            
 
             TrackingCode = trackingCode;
             Description = "Unknown";

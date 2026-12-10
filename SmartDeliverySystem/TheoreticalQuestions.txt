@@ -1,62 +1,40 @@
- Question 1 
-
-public struct DeliveryAddress
-{
-    public string City;
-    public string Street;
-}
-
-public class Customer
-{
-    public string Name;
-}
-
- 
- a) What happens when a DeliveryAddress variable is copied into another variable and the copy is modified?
-
-Answer:
-
-DeliveryAddress is a Value Type (Struct). When a variable is copied, a separate copy is created.
-Modifying the copy does not affect the original variable.
 
 
-b) What happens when a Customer variable is copied into another variable and one variable modifies the object
+### Question 1
 
+**a) What is the difference between a class and a struct?**
 
-Answer:
+- A class is a Reference Type.
+- A struct is a Value Type.
+- Classes support inheritance, but structs do not support class inheritance.
+- Classes are used for complex objects, while structs are used for small data values.
 
-Customer is a Reference Type (Class). When a variable is copied, both variables refer to the same object.
-Modifying the object through one variable affects the other variable.
+**b) Why are classes more suitable than structs for large applications?**
 
+- Classes support inheritance and polymorphism.
+- Classes make code easier to reuse and maintain.
+- Classes are suitable for complex objects and relationships.
+- They help organize large applications.
 
+### Question 2
 
-Question 2 
+Consider the following code:
 
-public struct Shipment
-{
-    public string TrackingCode;
-    public string Description;
-    public double Weight;
-    public decimal DeliveryFee;
-}
+**a) Which class is the parent class?**
 
-a) Identify at least three problems with this design from an encapsulation perspective.
+Shipment is the parent class.
 
-Answer:
+**b) Which class is the child class?**
 
-1. All fields are public, so anyone can access and modify them directly.
-2. There is no validation for assigned values.
-3. The data is not protected from invalid modifications.
-4. There is no control over how the data is modified.
+ExpressShipment is the child class.
 
-b) How can private fields and public properties improve this design?
+**c) What members are inherited by ExpressShipment?**
 
-Answer:
+ExpressShipment inherits the public TrackingCode property from Shipment.
 
-Using private fields and public properties improves encapsulation by:
+**d) Why is inheritance better than duplicating the same code in multiple classes?**
 
-1. Protecting data from direct access.
-2. Controlling how data is modified.
-3. Applying validation before assigning values.
-4. Preventing invalid data from being stored.
-
+- It reduces code duplication.
+- It allows code reuse.
+- It makes the code easier to maintain.
+- It improves code organization.
